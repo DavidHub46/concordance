@@ -1,0 +1,126 @@
+<title>Concordance Terms of Service</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,600;0,800;1,400&display=swap');
+
+  :root{
+    --bg:#FBFDFC; --surface:#FFFFFF; --ink:#10241C; --muted:#54655E; --faint:#7C8B84;
+    --accent:#059669; --accent-ink:#065F46; --rule:#E4EBE8; --chip:#ECFDF5;
+    --shadow:0 1px 2px rgba(4,44,34,.04),0 12px 32px rgba(4,44,34,.06);
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#0B1411; --surface:#101D18; --ink:#E9F0EC; --muted:#9DADA6; --faint:#7F908A;
+      --accent:#34D399; --accent-ink:#6EE7B7; --rule:#1F2E28; --chip:#10241C;
+      --shadow:0 1px 2px rgba(0,0,0,.3),0 14px 34px rgba(0,0,0,.35);
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#0B1411; --surface:#101D18; --ink:#E9F0EC; --muted:#9DADA6; --faint:#7F908A;
+    --accent:#34D399; --accent-ink:#6EE7B7; --rule:#1F2E28; --chip:#10241C;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 14px 34px rgba(0,0,0,.35);
+  }
+
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Public Sans",-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+    line-height:1.65; -webkit-font-smoothing:antialiased;
+  }
+  .page{max-width:760px; margin:0 auto; padding:0 28px 96px}
+  header.masthead{padding:56px 0 30px; border-bottom:1px solid var(--rule)}
+  .brand{display:flex; align-items:center; gap:13px; margin-bottom:34px}
+  .brand svg{width:38px; height:38px; display:block}
+  .brand b{font-weight:800; font-size:20px; letter-spacing:-.2px}
+  .doctype{
+    font-size:12.5px; font-weight:700; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--accent-ink); background:var(--chip); display:inline-block;
+    padding:5px 12px; border-radius:999px; margin-bottom:18px;
+  }
+  h1{font-size:clamp(30px,5vw,42px); line-height:1.1; letter-spacing:-.9px; font-weight:800; margin:0 0 14px; text-wrap:balance}
+  .meta{color:var(--muted); font-size:15px}
+  .meta b{color:var(--ink); font-weight:600}
+  .lede{font-size:18px; color:var(--muted); margin:30px 0 4px; max-width:63ch}
+  main{margin-top:14px}
+  section{padding:28px 0; border-top:1px solid var(--rule)}
+  section:first-of-type{border-top:none}
+  h2{display:flex; gap:14px; align-items:baseline; font-size:20px; font-weight:800; letter-spacing:-.3px; margin:0 0 12px}
+  h2 .n{font-size:13px; font-weight:800; color:var(--accent); font-variant-numeric:tabular-nums; min-width:1.6em}
+  p{margin:0 0 12px; max-width:66ch}
+  p:last-child{margin-bottom:0}
+  strong{font-weight:600}
+  a{color:var(--accent-ink); text-decoration:underline; text-underline-offset:2px}
+  .callout{
+    background:var(--surface); border:1px solid var(--rule); border-left:3px solid var(--accent);
+    border-radius:10px; padding:16px 18px; margin:14px 0 4px; box-shadow:var(--shadow); font-size:15.5px;
+  }
+  footer{margin-top:40px; padding-top:26px; border-top:1px solid var(--rule); color:var(--faint); font-size:14px; display:flex; flex-wrap:wrap; gap:6px 18px; align-items:center}
+  footer .dot{width:5px; height:5px; border-radius:50%; background:var(--accent); display:inline-block}
+</style>
+
+<div class="page">
+  <header class="masthead">
+    <div class="brand">
+      <svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="var(--accent)"/><path d="M330 158 A118 118 0 1 0 330 354" fill="none" stroke="#fff" stroke-width="42" stroke-linecap="round"/><path d="M244 256 l34 40 l70 -86" fill="none" stroke="#fff" stroke-width="42" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <b>Concordance</b>
+    </div>
+    <div class="doctype">Terms of Service</div>
+    <h1>Terms of Service</h1>
+    <p class="meta">Last updated <b>6 September 2026</b> · Applies to the Concordance app for Confluence</p>
+  </header>
+
+  <p class="lede">These terms govern your use of Concordance, the Confluence app that audits your knowledge base for stale, duplicate, and contradictory pages. By installing or using the app, you agree to them.</p>
+
+  <main>
+    <section>
+      <h2><span class="n">1</span> The service</h2>
+      <p>Concordance reads the pages of the Confluence site where it is installed and returns an audit: a reliability score plus lists of pages it identifies as stale, duplicated, or contradictory, with short explanations. It is a tool to help you find and prioritise content issues that can mislead an AI assistant.</p>
+      <div class="callout"><strong>It assists, it does not guarantee.</strong> Concordance surfaces likely issues; it does not promise to detect every contradiction, duplicate, or outdated page, and it does not decide anything about your content for you. You remain responsible for reviewing its findings and for any changes you make to your pages.</div>
+    </section>
+
+    <section>
+      <h2><span class="n">2</span> Read-only access</h2>
+      <p>The app operates in read-only mode. It cannot create, modify, or delete pages, spaces, or any other content in your Confluence site. Acting on a finding is always a manual step you take yourself.</p>
+    </section>
+
+    <section>
+      <h2><span class="n">3</span> Acceptable use</h2>
+      <p>You agree to use Concordance only on Confluence sites you are authorised to administer, and not to attempt to disrupt, reverse-engineer, or misuse the app or the Atlassian platform it runs on.</p>
+    </section>
+
+    <section>
+      <h2><span class="n">4</span> Plans, fees, and billing</h2>
+      <p>Concordance offers a free tier and a paid tier. All purchasing, billing, taxes, and refunds are handled by Atlassian as the merchant of record through the Atlassian Marketplace, under Atlassian's own terms. Current pricing and any usage limits are shown on the app's Marketplace listing.</p>
+    </section>
+
+    <section>
+      <h2><span class="n">5</span> Warranty disclaimer</h2>
+      <p>The app is provided "as is" and "as available", without warranties of any kind, whether express or implied, including any implied warranty of merchantability, fitness for a particular purpose, or non-infringement. We do not warrant that the app will be uninterrupted, error-free, or that its findings will be complete or accurate for every case.</p>
+    </section>
+
+    <section>
+      <h2><span class="n">6</span> Limitation of liability</h2>
+      <p>To the fullest extent permitted by law, Concordance and its operator will not be liable for any indirect, incidental, or consequential damages, or for any loss of data, revenue, or profit, arising from your use of or inability to use the app. Nothing in these terms limits liability that cannot be limited under applicable law.</p>
+    </section>
+
+    <section>
+      <h2><span class="n">7</span> Term and termination</h2>
+      <p>These terms apply for as long as the app is installed. You may stop using Concordance at any time by uninstalling it from your Confluence site, which ends your access and removes the app's stored data. We may suspend or discontinue the app, in whole or in part, with reasonable notice where practical.</p>
+    </section>
+
+    <section>
+      <h2><span class="n">8</span> Changes to these terms</h2>
+      <p>We may update these terms as the app evolves. When we do, we will change the date at the top of this page, and material changes will be reflected in the app's Marketplace listing. Continued use after a change means you accept the updated terms.</p>
+    </section>
+
+    <section>
+      <h2><span class="n">9</span> Governing law and contact</h2>
+      <p>These terms are governed by the laws of France, without regard to conflict-of-law rules, and subject to any mandatory consumer protections of your own country. For any question about these terms, contact us at <a href="mailto:concordance.support@gmail.com">concordance.support@gmail.com</a>.</p>
+    </section>
+
+    <footer>
+      <span class="dot"></span>
+      <span>Concordance · Runs on Atlassian</span>
+      <span>Contact: <a href="mailto:concordance.support@gmail.com">concordance.support@gmail.com</a></span>
+    </footer>
+  </main>
+</div>

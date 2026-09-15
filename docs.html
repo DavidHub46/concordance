@@ -1,0 +1,139 @@
+<title>Concordance Documentation</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,600;0,800;1,400&display=swap');
+
+  :root{
+    --bg:#FBFDFC; --surface:#FFFFFF; --ink:#10241C; --muted:#54655E; --faint:#7C8B84;
+    --accent:#059669; --accent-ink:#065F46; --rule:#E4EBE8; --chip:#ECFDF5;
+    --shadow:0 1px 2px rgba(4,44,34,.04),0 12px 32px rgba(4,44,34,.06);
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#0B1411; --surface:#101D18; --ink:#E9F0EC; --muted:#9DADA6; --faint:#7F908A;
+      --accent:#34D399; --accent-ink:#6EE7B7; --rule:#1F2E28; --chip:#10241C;
+      --shadow:0 1px 2px rgba(0,0,0,.3),0 14px 34px rgba(0,0,0,.35);
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#0B1411; --surface:#101D18; --ink:#E9F0EC; --muted:#9DADA6; --faint:#7F908A;
+    --accent:#34D399; --accent-ink:#6EE7B7; --rule:#1F2E28; --chip:#10241C;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 14px 34px rgba(0,0,0,.35);
+  }
+
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Public Sans",-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+    line-height:1.65; -webkit-font-smoothing:antialiased;
+  }
+  .page{max-width:760px; margin:0 auto; padding:0 28px 96px}
+  header.masthead{padding:56px 0 30px; border-bottom:1px solid var(--rule)}
+  .brand{display:flex; align-items:center; gap:13px; margin-bottom:34px}
+  .brand svg{width:38px; height:38px; display:block}
+  .brand b{font-weight:800; font-size:20px; letter-spacing:-.2px}
+  .doctype{
+    font-size:12.5px; font-weight:700; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--accent-ink); background:var(--chip); display:inline-block;
+    padding:5px 12px; border-radius:999px; margin-bottom:18px;
+  }
+  h1{font-size:clamp(30px,5vw,42px); line-height:1.1; letter-spacing:-.9px; font-weight:800; margin:0 0 14px; text-wrap:balance}
+  .meta{color:var(--muted); font-size:15px}
+  .meta b{color:var(--ink); font-weight:600}
+  .lede{font-size:18px; color:var(--muted); margin:30px 0 4px; max-width:63ch}
+  main{margin-top:14px}
+  section{padding:28px 0; border-top:1px solid var(--rule)}
+  section:first-of-type{border-top:none}
+  h2{display:flex; gap:14px; align-items:baseline; font-size:20px; font-weight:800; letter-spacing:-.3px; margin:0 0 12px}
+  h2 .n{font-size:13px; font-weight:800; color:var(--accent); font-variant-numeric:tabular-nums; min-width:1.6em}
+  h3{font-size:16px; font-weight:700; margin:18px 0 6px; letter-spacing:-.2px}
+  p{margin:0 0 12px; max-width:66ch}
+  p:last-child{margin-bottom:0}
+  ul{margin:6px 0 12px; padding-left:20px; max-width:66ch}
+  li{margin:6px 0}
+  strong{font-weight:600}
+  a{color:var(--accent-ink); text-decoration:underline; text-underline-offset:2px}
+  code{
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:.86em;
+    background:var(--chip); color:var(--accent-ink); padding:2px 6px; border-radius:6px;
+  }
+  .callout{
+    background:var(--surface); border:1px solid var(--rule); border-left:3px solid var(--accent);
+    border-radius:10px; padding:16px 18px; margin:14px 0 4px; box-shadow:var(--shadow); font-size:15.5px;
+  }
+  .scorebar{display:flex; gap:10px; flex-wrap:wrap; margin:14px 0 4px}
+  .pill{border:1px solid var(--rule); border-radius:10px; padding:12px 14px; background:var(--surface); box-shadow:var(--shadow); flex:1 1 160px}
+  .pill b{display:block; font-size:15px; margin-bottom:2px}
+  .pill span{color:var(--muted); font-size:14px}
+  footer{margin-top:40px; padding-top:26px; border-top:1px solid var(--rule); color:var(--faint); font-size:14px; display:flex; flex-wrap:wrap; gap:6px 18px; align-items:center}
+  footer .dot{width:5px; height:5px; border-radius:50%; background:var(--accent); display:inline-block}
+</style>
+
+<div class="page">
+  <header class="masthead">
+    <div class="brand">
+      <svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="var(--accent)"/><path d="M330 158 A118 118 0 1 0 330 354" fill="none" stroke="#fff" stroke-width="42" stroke-linecap="round"/><path d="M244 256 l34 40 l70 -86" fill="none" stroke="#fff" stroke-width="42" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <b>Concordance</b>
+    </div>
+    <div class="doctype">Documentation</div>
+    <h1>How to use Concordance</h1>
+    <p class="meta">Last updated <b>7 September 2026</b> · For the Concordance app for Confluence</p>
+  </header>
+
+  <p class="lede">Concordance reads your Confluence space the way an AI assistant does and reports the pages that make it answer wrong: stale, duplicated, and contradictory content. This guide covers installing the app, running an audit, and reading the results.</p>
+
+  <main>
+    <section>
+      <h2><span class="n">1</span> Install</h2>
+      <p>Find <strong>Concordance</strong> on the Atlassian Marketplace and install it into your Confluence Cloud site. Installation requires a Confluence administrator. The app requests a single, read-only permission, <code>read:page:confluence</code>: it can read your pages to analyse them, and it cannot create, edit, or delete any content.</p>
+    </section>
+
+    <section>
+      <h2><span class="n">2</span> Run an audit</h2>
+      <p>Open Concordance from the Confluence apps menu. You will see a single global page with a <strong>Run audit</strong> button. Click it once. The audit runs in the background: it reads every page in the site, compares them, checks candidate pairs for contradictions, and then shows your results. A first run on a large space can take a few minutes; the page updates itself when the audit is done.</p>
+      <div class="callout"><strong>You never have to configure anything.</strong> There are no settings to tune. Concordance decides which pages are stale, which are near-duplicates, and which contradict each other, then explains each finding in plain language.</div>
+    </section>
+
+    <section>
+      <h2><span class="n">3</span> Read your AI Reliability Score</h2>
+      <p>The audit opens with a single number out of 100, your <strong>AI Reliability Score</strong>. It starts at 100 and drops for each problem found, weighted by how badly that problem misleads an AI assistant:</p>
+      <div class="scorebar">
+        <div class="pill"><b>Contradictions</b><span>the heaviest penalty, because conflicting pages produce conflicting answers</span></div>
+        <div class="pill"><b>Duplicate groups</b><span>a medium penalty, for clusters of near-identical pages</span></div>
+        <div class="pill"><b>Stale pages</b><span>a light penalty, for content left untouched for a long time</span></div>
+      </div>
+      <p>The score is a way to prioritise. A space in the 90s is in good shape; a lower score points you at the findings below it.</p>
+    </section>
+
+    <section>
+      <h2><span class="n">4</span> The three findings</h2>
+      <h3>Contradictions</h3>
+      <p>Pages that state conflicting facts, for example two policies giving different numbers for the same rule. Concordance lists each contradicting pair with a short explanation of what conflicts, so you can decide which page is correct and fix the other.</p>
+      <h3>Duplicates</h3>
+      <p>Groups of near-identical pages. Duplicates split the truth across copies and make an assistant cite whichever it happens to find first. Concordance clusters them so you can merge or retire the extras.</p>
+      <h3>Stale content</h3>
+      <p>Pages that have not been updated in over a year. Old content is not always wrong, but it is the content most likely to quietly mislead. Concordance surfaces it so you can review, refresh, or archive.</p>
+      <div class="callout"><strong>On completeness.</strong> Concordance detects contradictions and duplicates; it does not claim to find every one. In particular, contradictions written in completely different wording can be missed. Treat the results as a strong, prioritised starting point, not an exhaustive guarantee.</div>
+    </section>
+
+    <section>
+      <h2><span class="n">5</span> Free plan and upgrading</h2>
+      <p>Concordance is free for spaces of up to 500 pages, with all three detectors and the full score. If your space is larger, the audit stops and shows an upgrade message rather than running a partial, misleading audit. Upgrading to a paid subscription removes the size limit so the audit covers your entire base. Pricing is shown on the app's Marketplace listing, and all billing is handled by Atlassian.</p>
+    </section>
+
+    <section>
+      <h2><span class="n">6</span> Privacy and data</h2>
+      <p>Concordance runs entirely on Atlassian's Forge platform. Your page content is analysed on Atlassian infrastructure and never sent to any external server. The app stores only the results of an audit (the score, the titles of flagged pages, and the short explanations) in Forge storage, and uninstalling the app removes that data. Full details are in the <a href="https://davidhub46.github.io/concordance/privacy.html">privacy policy</a>.</p>
+    </section>
+
+    <section>
+      <h2><span class="n">7</span> Support</h2>
+      <p>Questions, problems, or feedback: email <a href="mailto:concordance.support@gmail.com">concordance.support@gmail.com</a>. We aim to reply quickly.</p>
+    </section>
+
+    <footer>
+      <span class="dot"></span>
+      <span>Concordance · Runs on Atlassian</span>
+      <span>Contact: <a href="mailto:concordance.support@gmail.com">concordance.support@gmail.com</a></span>
+    </footer>
+  </main>
+</div>
