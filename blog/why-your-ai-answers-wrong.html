@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why your AI assistant answers wrong, and it is not the model</title>
+<meta name="description" content="When Rovo or any AI assistant gives a wrong answer from your Confluence, teams blame the model. The real cause is almost always the source content it retrieved. Here is why, and how to fix it.">
+<meta property="og:title" content="Why your AI assistant answers wrong, and it is not the model">
+<meta property="og:description" content="The real cause of wrong AI answers is the content it retrieves, not the model. Here is why.">
+<meta property="og:type" content="article">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,600;0,800;1,400&display=swap');
+  :root{--bg:#FBFDFC;--surface:#FFFFFF;--ink:#10241C;--muted:#54655E;--faint:#7C8B84;--accent:#059669;--accent-ink:#065F46;--rule:#E4EBE8;--chip:#ECFDF5;--shadow:0 1px 2px rgba(4,44,34,.04),0 12px 32px rgba(4,44,34,.06);}
+  @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0B1411;--surface:#101D18;--ink:#E9F0EC;--muted:#9DADA6;--faint:#7F908A;--accent:#34D399;--accent-ink:#6EE7B7;--rule:#1F2E28;--chip:#10241C;--shadow:0 1px 2px rgba(0,0,0,.3),0 14px 34px rgba(0,0,0,.35);}}
+  :root[data-theme="dark"]{--bg:#0B1411;--surface:#101D18;--ink:#E9F0EC;--muted:#9DADA6;--faint:#7F908A;--accent:#34D399;--accent-ink:#6EE7B7;--rule:#1F2E28;--chip:#10241C;--shadow:0 1px 2px rgba(0,0,0,.3),0 14px 34px rgba(0,0,0,.35);}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Public Sans",-apple-system,Segoe UI,Roboto,Arial,sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased;}
+  .page{max-width:760px;margin:0 auto;padding:0 28px 96px}
+  header.masthead{padding:56px 0 30px;border-bottom:1px solid var(--rule)}
+  .brand{display:flex;align-items:center;gap:13px;margin-bottom:34px;text-decoration:none}
+  .brand svg{width:38px;height:38px;display:block}
+  .brand b{font-weight:800;font-size:20px;letter-spacing:-.2px;color:var(--ink)}
+  .doctype{font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-ink);background:var(--chip);display:inline-block;padding:5px 12px;border-radius:999px;margin-bottom:18px;}
+  h1{font-size:clamp(30px,5vw,42px);line-height:1.1;letter-spacing:-.9px;font-weight:800;margin:0 0 14px;text-wrap:balance}
+  .meta{color:var(--muted);font-size:15px}
+  .lede{font-size:18px;color:var(--muted);margin:30px 0 4px;max-width:63ch}
+  main{margin-top:14px}
+  section{padding:26px 0;border-top:1px solid var(--rule)}
+  section:first-of-type{border-top:none}
+  h2{font-size:23px;font-weight:800;letter-spacing:-.4px;margin:0 0 12px}
+  p{margin:0 0 14px;max-width:66ch}
+  p:last-child{margin-bottom:0}
+  strong{font-weight:700}
+  a{color:var(--accent-ink);text-decoration:underline;text-underline-offset:2px}
+  .callout{background:var(--surface);border:1px solid var(--rule);border-left:3px solid var(--accent);border-radius:10px;padding:16px 18px;margin:16px 0 4px;box-shadow:var(--shadow);font-size:15.5px;}
+  .cta{background:var(--chip);border:1px solid var(--rule);border-radius:14px;padding:26px 24px;margin:28px 0 0;box-shadow:var(--shadow)}
+  .cta h2{margin-top:0}
+  .btn{display:inline-block;margin-top:8px;background:var(--accent);color:#fff;font-weight:700;text-decoration:none;padding:12px 20px;border-radius:10px}
+  footer{margin-top:40px;padding-top:26px;border-top:1px solid var(--rule);color:var(--faint);font-size:14px;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}
+  footer .dot{width:5px;height:5px;border-radius:50%;background:var(--accent);display:inline-block}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="masthead">
+    <a class="brand" href="https://marketplace.atlassian.com/apps/1531412073/concordance">
+      <svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="var(--accent)"/><path d="M330 158 A118 118 0 1 0 330 354" fill="none" stroke="#fff" stroke-width="42" stroke-linecap="round"/><path d="M244 256 l34 40 l70 -86" fill="none" stroke="#fff" stroke-width="42" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <b>Concordance</b>
+    </a>
+    <div class="doctype">Guide</div>
+    <h1>Why your AI assistant answers wrong, and it is not the model</h1>
+    <p class="meta">What really causes a confident wrong answer, and where to look first</p>
+  </header>
+
+  <p class="lede">An AI assistant gives your team a wrong answer, so the instinct is to blame the model. Swap it, tune it, wait for the next version. Nine times out of ten that is the wrong fix, because the model did its job. It answered faithfully from a source that was wrong. The problem is upstream, in your content.</p>
+
+  <main>
+    <section>
+      <h2>Assistants do not know things, they retrieve them</h2>
+      <p>It helps to be precise about what an assistant like Rovo actually does. It does not hold your company's policies in its head. When someone asks a question, it searches your connected content, retrieves the pages that look most relevant, and writes an answer grounded in them. That grounding is the whole point: it is what keeps the assistant from making things up.</p>
+      <p>But grounding cuts both ways. If the retrieved page is wrong, the answer is wrong, and it is wrong with a citation attached, which makes it more convincing, not less. The model is not failing. It is doing exactly what you want, on a bad input. Garbage in, confident garbage out.</p>
+    </section>
+
+    <section>
+      <h2>A better model does not fix a worse source</h2>
+      <p>This is why upgrading the model rarely helps. A sharper model reads your contradictory pages more fluently and picks one more decisively. It cannot know that the page it chose was superseded two years ago, or that another page says the opposite, unless that other page happened to be retrieved too. The ceiling on the answer is set by the content, not the model, and no amount of model quality raises a ceiling made of bad source material.</p>
+      <div class="callout"><strong>The uncomfortable version:</strong> if your team got wrong answers from your wiki before you added AI, they will get the same wrong answers faster now, phrased more confidently, and harder to question.</div>
+    </section>
+
+    <section>
+      <h2>Where the wrong answers actually come from</h2>
+      <p>In a real Confluence space, almost every confident wrong answer traces back to one of three things. Pages that contradict each other, so the assistant serves whichever it retrieved. Near-duplicate pages, so an update landed on one copy and not the others. Stale pages that describe a reality that has since moved on. These are not exotic edge cases. They accumulate in every knowledge base that real people have used for a few years, and they are invisible until an assistant turns them into answers. We break each one down in <a href="confluence-rovo-ai-readiness.html">the AI-readiness guide</a>.</p>
+      <p>The practical consequence is that fixing your AI starts with measuring your content, not your model. You cannot improve what you cannot see, and these problems hide precisely because no human reads the whole space at once. A machine has to.</p>
+    </section>
+
+    <div class="cta">
+      <h2>Measure your source before you blame the model</h2>
+      <p><a href="https://marketplace.atlassian.com/apps/1531412073/concordance">Concordance</a> audits your Confluence space the way an assistant reads it and returns one AI Reliability Score, backed by the exact contradictions, duplicate groups, and stale pages that are feeding wrong answers. It runs on Atlassian, reads only, changes nothing, and is free for spaces of up to 500 pages.</p>
+      <a class="btn" href="https://marketplace.atlassian.com/apps/1531412073/concordance">Run a free audit</a>
+    </div>
+
+    <footer>
+      <span class="dot"></span>
+      <span>Concordance, AI reliability audit for Confluence. Runs on Atlassian.</span>
+    </footer>
+  </main>
+</div>
+</body>
+</html>
