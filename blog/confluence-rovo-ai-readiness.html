@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get your Confluence space ready for Rovo: a practical AI-readiness guide</title>
+<meta name="description" content="Rovo and other AI assistants only answer as well as your Confluence pages let them. Here is why stale, duplicate, and contradictory pages make your AI answer wrong, and how to make your knowledge base AI-ready.">
+<meta property="og:title" content="Get your Confluence space ready for Rovo: a practical AI-readiness guide">
+<meta property="og:description" content="Why stale, duplicate, and contradictory Confluence pages make Rovo answer wrong, and how to fix them.">
+<meta property="og:type" content="article">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,600;0,800;1,400&display=swap');
+
+  :root{
+    --bg:#FBFDFC; --surface:#FFFFFF; --ink:#10241C; --muted:#54655E; --faint:#7C8B84;
+    --accent:#059669; --accent-ink:#065F46; --rule:#E4EBE8; --chip:#ECFDF5;
+    --shadow:0 1px 2px rgba(4,44,34,.04),0 12px 32px rgba(4,44,34,.06);
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#0B1411; --surface:#101D18; --ink:#E9F0EC; --muted:#9DADA6; --faint:#7F908A;
+      --accent:#34D399; --accent-ink:#6EE7B7; --rule:#1F2E28; --chip:#10241C;
+      --shadow:0 1px 2px rgba(0,0,0,.3),0 14px 34px rgba(0,0,0,.35);
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#0B1411; --surface:#101D18; --ink:#E9F0EC; --muted:#9DADA6; --faint:#7F908A;
+    --accent:#34D399; --accent-ink:#6EE7B7; --rule:#1F2E28; --chip:#10241C;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 14px 34px rgba(0,0,0,.35);
+  }
+  *{box-sizing:border-box}
+  body{margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Public Sans",-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+    line-height:1.65; -webkit-font-smoothing:antialiased;}
+  .page{max-width:760px; margin:0 auto; padding:0 28px 96px}
+  header.masthead{padding:56px 0 30px; border-bottom:1px solid var(--rule)}
+  .brand{display:flex; align-items:center; gap:13px; margin-bottom:34px; text-decoration:none}
+  .brand svg{width:38px; height:38px; display:block}
+  .brand b{font-weight:800; font-size:20px; letter-spacing:-.2px; color:var(--ink)}
+  .doctype{font-size:12.5px; font-weight:700; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--accent-ink); background:var(--chip); display:inline-block;
+    padding:5px 12px; border-radius:999px; margin-bottom:18px;}
+  h1{font-size:clamp(30px,5vw,42px); line-height:1.1; letter-spacing:-.9px; font-weight:800; margin:0 0 14px; text-wrap:balance}
+  .meta{color:var(--muted); font-size:15px}
+  .lede{font-size:18px; color:var(--muted); margin:30px 0 4px; max-width:63ch}
+  main{margin-top:14px}
+  section{padding:26px 0; border-top:1px solid var(--rule)}
+  section:first-of-type{border-top:none}
+  h2{font-size:23px; font-weight:800; letter-spacing:-.4px; margin:0 0 12px}
+  h3{font-size:16px; font-weight:700; margin:20px 0 6px; letter-spacing:-.2px}
+  p{margin:0 0 14px; max-width:66ch}
+  p:last-child{margin-bottom:0}
+  ul{margin:8px 0 14px; padding-left:20px; max-width:66ch}
+  li{margin:7px 0}
+  strong{font-weight:700}
+  a{color:var(--accent-ink); text-decoration:underline; text-underline-offset:2px}
+  .callout{background:var(--surface); border:1px solid var(--rule); border-left:3px solid var(--accent);
+    border-radius:10px; padding:16px 18px; margin:16px 0 4px; box-shadow:var(--shadow); font-size:15.5px;}
+  .cta{background:var(--chip); border:1px solid var(--rule); border-radius:14px; padding:26px 24px; margin:28px 0 0; box-shadow:var(--shadow)}
+  .cta h2{margin-top:0}
+  .btn{display:inline-block; margin-top:8px; background:var(--accent); color:#fff; font-weight:700;
+    text-decoration:none; padding:12px 20px; border-radius:10px}
+  footer{margin-top:40px; padding-top:26px; border-top:1px solid var(--rule); color:var(--faint); font-size:14px;
+    display:flex; flex-wrap:wrap; gap:6px 18px; align-items:center}
+  footer .dot{width:5px; height:5px; border-radius:50%; background:var(--accent); display:inline-block}
+  .chk{list-style:none; padding-left:0}
+  .chk li{padding-left:28px; position:relative}
+  .chk li::before{content:""; position:absolute; left:0; top:9px; width:16px; height:16px; border-radius:4px;
+    background:var(--accent); -webkit-mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M20 6L9 17l-5-5' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/></svg>") center/14px no-repeat;
+    mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M20 6L9 17l-5-5' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/></svg>") center/14px no-repeat;}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="masthead">
+    <a class="brand" href="https://marketplace.atlassian.com/apps/1531412073/concordance">
+      <svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="var(--accent)"/><path d="M330 158 A118 118 0 1 0 330 354" fill="none" stroke="#fff" stroke-width="42" stroke-linecap="round"/><path d="M244 256 l34 40 l70 -86" fill="none" stroke="#fff" stroke-width="42" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <b>Concordance</b>
+    </a>
+    <div class="doctype">Guide</div>
+    <h1>Get your Confluence space ready for Rovo</h1>
+    <p class="meta">A practical AI-readiness guide for Confluence Cloud teams</p>
+  </header>
+
+  <p class="lede">Rovo and every other AI assistant answer from the pages you already have. If those pages contradict each other, repeat themselves, or quietly went stale, the assistant does not know which one is right. It just picks one, and sounds confident doing it. Here is why that happens, and how to make your Confluence space answer correctly.</p>
+
+  <main>
+    <section>
+      <h2>Your wiki was written for people, not for a machine</h2>
+      <p>With the general availability of Rovo, Atlassian put an AI assistant on top of your Confluence that searches, chats, and runs agents against your own content. That is a real shift: your knowledge base stopped being something people read and became something a machine reasons over and quotes back as the answer.</p>
+      <p>The catch is that your space was not written for that. It was written over years, by different people, under deadline. Nobody deleted the old version when they wrote the new one. Two teams documented the same process in two places. A policy changed but three pages never got the memo. People coped, because a human knows which page is the real one. An AI assistant does not. It retrieves what matches and answers from it, so the quality of the answer is capped by the quality of the page it found.</p>
+      <p>This is the part most teams miss when they roll out AI. They expect the model to be the bottleneck. In practice, the content is. An assistant reading a clean, consistent space gives sharp answers. The same assistant reading a messy one gives wrong answers with the same confidence, which is worse than no answer at all.</p>
+    </section>
+
+    <section>
+      <h2>The three kinds of page that make your AI answer wrong</h2>
+      <h3>Contradictions</h3>
+      <p>Two pages state incompatible facts about the same question. One says the meal expense cap is fifty euros a day, another says seventy-five. One says passwords rotate every ninety days, another says rotation is no longer required. A person spots the conflict and asks around. The assistant just serves whichever page it retrieved, and now half your team is acting on the wrong rule. Contradictions are the most dangerous category, because the answer looks authoritative and is simply false.</p>
+      <h3>Duplicates</h3>
+      <p>Near-identical pages that cover the same thing in two or more places. Duplicates split the truth across copies, so an edit lands on one and not the others, and the assistant cites whichever it happens to find first. Over time the copies drift apart and quietly become contradictions.</p>
+      <h3>Stale content</h3>
+      <p>Pages nobody has touched in over a year. Old content is not always wrong, but it is the content most likely to mislead, because it describes a tool, a process, or a policy that has since moved on. The assistant has no sense of time. A confident three-year-old page outranks your common sense.</p>
+      <div class="callout"><strong>Keyword search hid this problem. AI exposes it.</strong> Classic search returned a list and let a human judge. An assistant collapses the list into one answer and removes the human judgment. Every inconsistency that was survivable before is now a wrong answer waiting to be asked.</div>
+    </section>
+
+    <section>
+      <h2>What an AI-ready space actually looks like</h2>
+      <p>Getting ready for Rovo is not a model problem or a settings problem. It is a content hygiene problem, and it comes down to a short checklist you can hold any space against.</p>
+      <ul class="chk">
+        <li>Any given fact lives in exactly one place, and every other page points to it rather than restating it.</li>
+        <li>No two pages give a different answer to the same question.</li>
+        <li>Pages that describe current reality have been reviewed in the last year, and the rest are archived, not left to float.</li>
+        <li>Superseded versions are deleted or clearly marked, not quietly kept alongside the new one.</li>
+        <li>Ownership is clear, so there is someone to resolve a conflict when one is found.</li>
+      </ul>
+      <p>Hold a real space against that list and you will find it fails in dozens of places. That is normal. The problem is not that the gaps exist, it is that finding them by hand does not scale.</p>
+    </section>
+
+    <section>
+      <h2>Why you cannot do this by hand</h2>
+      <p>Finding duplicates and stale pages across a few hundred pages is tedious but possible. Finding contradictions is not. A contradiction only reveals itself when you read two specific pages side by side and notice they disagree, and the number of page pairs grows with the square of the number of pages. A thousand-page space has roughly half a million pairs. No one is reading those.</p>
+      <p>This is exactly the kind of work a machine should do, and it is why we built <a href="https://marketplace.atlassian.com/apps/1531412073/concordance">Concordance</a>. It reads your space the way an AI assistant reads it, and returns one AI Reliability Score backed by three findings: the contradictions, the duplicate groups, and the stale pages that are dragging your answers down. The contradiction detection is the part a keyword search can never do, and the part that matters most, because a confident wrong answer is the failure that erodes trust in your AI the fastest.</p>
+    </section>
+
+    <div class="cta">
+      <h2>See where your space stands</h2>
+      <p>Concordance runs entirely on Atlassian, reads your pages only, and never changes anything. It is free for spaces of up to 500 pages, with the full score and all three findings. Run one audit and you will know, in a few minutes, exactly which pages to fix before you trust Rovo with them.</p>
+      <a class="btn" href="https://marketplace.atlassian.com/apps/1531412073/concordance">Run a free audit on your space</a>
+    </div>
+
+    <footer>
+      <span class="dot"></span>
+      <span>Concordance, AI reliability audit for Confluence. Runs on Atlassian.</span>
+    </footer>
+  </main>
+</div>
+</body>
+</html>
