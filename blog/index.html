@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concordance Blog: making Confluence ready for AI</title>
+<meta name="description" content="Practical guides on getting your Confluence space ready for Rovo and other AI assistants: content hygiene, contradictions, duplicates, and stale pages.">
+<meta property="og:title" content="Concordance Blog: making Confluence ready for AI">
+<meta property="og:description" content="Practical guides on getting your Confluence space ready for Rovo and other AI assistants.">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,600;0,800;1,400&display=swap');
+  :root{--bg:#FBFDFC;--surface:#FFFFFF;--ink:#10241C;--muted:#54655E;--faint:#7C8B84;--accent:#059669;--accent-ink:#065F46;--rule:#E4EBE8;--chip:#ECFDF5;--shadow:0 1px 2px rgba(4,44,34,.04),0 12px 32px rgba(4,44,34,.06);}
+  @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0B1411;--surface:#101D18;--ink:#E9F0EC;--muted:#9DADA6;--faint:#7F908A;--accent:#34D399;--accent-ink:#6EE7B7;--rule:#1F2E28;--chip:#10241C;--shadow:0 1px 2px rgba(0,0,0,.3),0 14px 34px rgba(0,0,0,.35);}}
+  :root[data-theme="dark"]{--bg:#0B1411;--surface:#101D18;--ink:#E9F0EC;--muted:#9DADA6;--faint:#7F908A;--accent:#34D399;--accent-ink:#6EE7B7;--rule:#1F2E28;--chip:#10241C;--shadow:0 1px 2px rgba(0,0,0,.3),0 14px 34px rgba(0,0,0,.35);}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Public Sans",-apple-system,Segoe UI,Roboto,Arial,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;}
+  .page{max-width:760px;margin:0 auto;padding:0 28px 90px}
+  header.masthead{padding:56px 0 24px}
+  .brand{display:flex;align-items:center;gap:13px;margin-bottom:30px;text-decoration:none}
+  .brand svg{width:38px;height:38px;display:block}
+  .brand b{font-weight:800;font-size:20px;letter-spacing:-.2px;color:var(--ink)}
+  h1{font-size:clamp(28px,5vw,40px);line-height:1.1;letter-spacing:-.8px;font-weight:800;margin:0 0 12px;text-wrap:balance}
+  .lede{font-size:17px;color:var(--muted);max-width:60ch;margin:0}
+  main{margin-top:14px}
+  .card{display:block;text-decoration:none;color:inherit;background:var(--surface);border:1px solid var(--rule);border-radius:14px;padding:22px 22px;margin-top:16px;box-shadow:var(--shadow)}
+  .card:hover{border-color:var(--accent)}
+  .tag{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-ink)}
+  .card h2{font-size:20px;font-weight:800;letter-spacing:-.3px;margin:6px 0 6px}
+  .card p{margin:0;color:var(--muted);font-size:15.5px;max-width:62ch}
+  .appcta{margin-top:30px;background:var(--chip);border:1px solid var(--rule);border-radius:14px;padding:22px;box-shadow:var(--shadow)}
+  .appcta p{margin:0 0 10px;font-size:15.5px}
+  .btn{display:inline-block;background:var(--accent);color:#fff;font-weight:700;text-decoration:none;padding:11px 18px;border-radius:10px}
+  a{color:var(--accent-ink)}
+  footer{margin-top:34px;padding-top:22px;border-top:1px solid var(--rule);color:var(--faint);font-size:13.5px}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="masthead">
+    <a class="brand" href="https://marketplace.atlassian.com/apps/1531412073/concordance">
+      <svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="var(--accent)"/><path d="M330 158 A118 118 0 1 0 330 354" fill="none" stroke="#fff" stroke-width="42" stroke-linecap="round"/><path d="M244 256 l34 40 l70 -86" fill="none" stroke="#fff" stroke-width="42" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <b>Concordance</b>
+    </a>
+    <h1>Making Confluence ready for AI</h1>
+    <p class="lede">Practical guides on why AI assistants answer wrong from your wiki, and how to fix the content that misleads them: contradictions, duplicates, and stale pages.</p>
+  </header>
+
+  <main>
+    <a class="card" href="confluence-rovo-ai-readiness.html">
+      <span class="tag">Guide</span>
+      <h2>Get your Confluence space ready for Rovo</h2>
+      <p>Rovo answers from the pages you already have. Here is why stale, duplicate, and contradictory pages make it answer wrong, and what an AI-ready space looks like.</p>
+    </a>
+
+    <a class="card" href="why-your-ai-answers-wrong.html">
+      <span class="tag">Guide</span>
+      <h2>Why your AI assistant answers wrong, and it is not the model</h2>
+      <p>When AI gives a wrong answer, teams blame the model. The real cause is almost always the source content it retrieved. A better model does not fix a worse source.</p>
+    </a>
+
+    <a class="card" href="confluence-ai-readiness-checklist.html">
+      <span class="tag">Checklist</span>
+      <h2>The Confluence AI-Readiness Checklist</h2>
+      <p>Fifteen practical checks across single source of truth, consistency, freshness, and ownership. Print it and run it against a real space.</p>
+    </a>
+
+    <div class="appcta">
+      <p><strong>Concordance</strong> audits your Confluence space the way an AI assistant reads it and returns one AI Reliability Score, with the contradictions, duplicate groups, and stale pages named. Free for spaces of up to 500 pages, read-only, runs on Atlassian.</p>
+      <a class="btn" href="https://marketplace.atlassian.com/apps/1531412073/concordance">Run a free audit</a>
+    </div>
+
+    <footer>Concordance, AI reliability audit for Confluence. Runs on Atlassian.</footer>
+  </main>
+</div>
+</body>
+</html>
